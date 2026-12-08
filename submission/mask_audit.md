@@ -1,4 +1,3 @@
-<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · A-0002 · decision 3/4
 
 Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
@@ -41,5 +40,4 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: phần nào bị loại, vì sao tool result không được tính loss, điều gì xảy ra nếu dùng mode "everything". -->
 Loss chỉ được tính trên quyết định cuối của model, cụ thể là phần `<tool_call>...</tool_call><|im_end|>`, nên trong ví dụ này chỉ có 37/1194 token (3,1%) được supervised. Các tool result bị loại khỏi loss vì đó là quan sát do môi trường trả về, không phải nội dung model cần học sinh ra; tính loss trên chúng sẽ khuyến khích model tự bịa observation. Prompt inference là prefix của text training nên cách mask này khớp với lúc chạy thật. Nếu dùng mode `everything`, cả context và tool result đều mang loss (1194 token), làm mất ranh giới giữa lời model và lời thế giới.
